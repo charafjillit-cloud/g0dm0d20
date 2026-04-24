@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a4a #0a0a0f;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+  *::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #2a2a4a;
+    border-radius: 3px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: #3a3a5a;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 204, 0.25);
+    color: #00ffcc;
+  }
+}
+
+@layer components {
+  .cyber-border {
+    border: 1px solid rgba(0, 255, 204, 0.15);
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.1),
+                inset 0 0 15px rgba(0, 255, 204, 0.05);
+  }
+
+  .cyber-glow-strong {
+    box-shadow: 0 0 20px rgba(0, 255, 204, 0.2),
+                0 0 40px rgba(0, 255, 204, 0.1),
+                inset 0 0 20px rgba(0, 255, 204, 0.05);
+  }
+
+  .cyber-input {
+    @apply bg-cyber-surface border border-cyber-border rounded-lg px-4 py-2.5
+           text-cyber-text placeholder:text-cyber-text-dim
+           focus:outline-none focus:border-cyber-cyan/50 focus:ring-1 focus:ring-cyber-cyan/30
+           transition-all duration-200;
+  }
+
+  .cyber-btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200
+           border border-cyber-border bg-cyber-surface-2
+           hover:border-cyber-cyan/50 hover:shadow-[0_0_15px_rgba(0,255,204,0.15)]
+           active:scale-[0.97] disabled:opacity-40 disabled:cursor-not-allowed
+           disabled:hover:border-cyber-border disabled:hover:shadow-none;
+  }
+
+  .cyber-btn-primary {
+    @apply cyber-btn bg-gradient-to-r from-cyber-cyan/20 to-cyber-violet/20
+           border-cyber-cyan/30 text-cyber-cyan
+           hover:from-cyber-cyan/30 hover:to-cyber-violet/30;
+  }
+
+  .cyber-btn-danger {
+    @apply cyber-btn border-cyber-danger/30 text-cyber-danger
+           hover:border-cyber-danger/50 hover:bg-cyber-danger/10
+           hover:shadow-[0_0_15px_rgba(255,51,68,0.15)];
+  }
+
+  .cyber-card {
+    @apply bg-cyber-surface/80 border border-cyber-border rounded-xl p-4
+           backdrop-blur-sm;
+  }
+
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(0,255,204,0.3), transparent);
+    animation: scan 4s linear infinite;
+  }
+
+  .typing-cursor::after {
+    content: '▊';
+    animation: blink 1s step-end infinite;
+    color: #00ffcc;
+    font-weight: bold;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Markdown styling */
+  .markdown-body {
+    @apply text-cyber-text leading-relaxed;
+  }
+  .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+    @apply text-cyber-cyan font-display font-semibold mt-4 mb-2;
+  }
+  .markdown-body h1 { @apply text-xl; }
+  .markdown-body h2 { @apply text-lg; }
+  .markdown-body h3 { @apply text-base; }
+  .markdown-body p { @apply mb-3; }
+  .markdown-body ul, .markdown-body ol { @apply mb-3 pl-6; }
+  .markdown-body ul { @apply list-disc; }
+  .markdown-body ol { @apply list-decimal; }
+  .markdown-body li { @apply mb-1; }
+  .markdown-body a {
+    @apply text-cyber-cyan underline hover:text-cyber-cyan/80;
+  }
+  .markdown-body blockquote {
+    @apply border-l-2 border-cyber-cyan/40 pl-4 italic text-cyber-text-dim my-3;
+  }
+  .markdown-body pre {
+    @apply bg-cyber-bg rounded-lg p-4 overflow-x-auto my-3 border border-cyber-border text-sm;
+  }
+  .markdown-body code {
+    @apply font-mono text-cyber-magenta;
+  }
+  .markdown-body pre code {
+    @apply text-cyber-text bg-transparent p-0;
+  }
+  .markdown-body table {
+    @apply w-full border-collapse my-3;
+  }
+  .markdown-body th {
+    @apply bg-cyber-surface-2 border border-cyber-border px-3 py-2 text-left text-cyber-cyan font-medium;
+  }
+  .markdown-body td {
+    @apply border border-cyber-border px-3 py-2;
+  }
+  .markdown-body hr {
+    @apply border-cyber-border my-4;
+  }
+  .markdown-body strong {
+    @apply text-cyber-text font-semibold;
+  }
+  .markdown-body em {
+    @apply text-cyber-text-dim;
+  }
+
+  /* Highlight.js overrides for cyberpunk */
+  .hljs {
+    background: transparent !important;
+    color: #e0e0f0 !important;
+  }
+  .hljs-keyword { color: #ff00aa !important; }
+  .hljs-string { color: #00ffcc !important; }
+  .hljs-number { color: #ffaa00 !important; }
+  .hljs-comment { color: #6666aa !important; font-style: italic; }
+  .hljs-function { color: #7f00ff !important; }
+  .hljs-title { color: #00ccff !important; }
+  .hljs-built_in { color: #ff6688 !important; }
+  .hljs-attr { color: #cccc00 !important; }
+  .hljs-params { color: #e0e0f0 !important; }
+  .hljs-type { color: #00ff88 !important; }
+}
